@@ -1,0 +1,26 @@
+{
+  "planar_edge_state1_mm": 1.5980838965655098,
+  "planar_edge_min_mm": 0.93977094199283073,
+  "planar_edge_max_mm": 2.1729130761983568,
+  "planar_strain_min": -0.4118439787889191,
+  "planar_strain_max": 0.35996379301096448,
+  "planar_edges_beyond_10pct": 42,
+  "planar_vessel_length_state1_mm": 385.12836455933711,
+  "planar_vessel_length_state2_mm": 376.39905305630168,
+  "planar_S_il_mm": 185.13821907229988,
+  "planar_wire_leaves_iliac_s_mm": 166.4552691734996,
+  "planar_tip_label_mm": 323.34698275816305,
+  "planar_tip_into_aorta_mm": 138.20876368586318,
+  "planar_tip_short_of_end_mm": 61.791236314136825,
+  "nonplanar_S_il_mm": 196.80298515359212,
+  "nonplanar_wire_leaves_iliac_s_mm": 178.90130611405087,
+  "nonplanar_tip_into_aorta_mm": 137.26349474377062,
+  "clock_shift_at_50_and_150_deg": [
+    2.8074471556159004,
+    -6.856360536002498
+  ],
+  "clock_shift_max_deg": 4.9811173661211345,
+  "clock_shift_max_at_sigma_mm": 41.600312959650786,
+  "clock_shift_min_deg": -7.6419696470969214,
+  "clock_shift_min_at_sigma_mm": 153.60115554332597
+}

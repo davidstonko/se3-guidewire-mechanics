@@ -89,5 +89,5 @@ bx.annotate('contact arc', Pw[jm1], xytext=(5, 30), fontsize=7.5, color=CB, arro
 iw = int(np.argmin(np.abs(Pw[:, 0] - 95)))
 bx.annotate(r'stiff wire $p_w(s)$', Pw[iw], xytext=(70, -30), fontsize=7.5, arrowprops=dict(arrowstyle='-', lw=0.5, color='k'))
 fig.text(0.005, 0.50, 'B', fontweight='bold', fontsize=10)
-fig.savefig(out + 'fig_obstacle.pdf'); fig.savefig(out + 'fig_obstacle.png', dpi=300)
+fig.savefig(out + 'fig_obstacle.pdf'); fig.savefig(out + 'fig_obstacle.png', dpi=600)
 print('ok', [len(gr) for gr in groups])

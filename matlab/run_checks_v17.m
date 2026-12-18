@@ -1,5 +1,5 @@
 function R = run_checks_v17(part, hs, Rc)
-%RUN_CHECKS_V17  Further checks of the planar computation of Section 7.
+%RUN_CHECKS_V17  Further checks of the planar computation of Section 6.
 %
 %   R = RUN_CHECKS_V17(part), with part one of:
 %     'kkt'    base case at h = 1.6 mm, rigid and deformable vessel:

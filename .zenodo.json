@@ -1,0 +1,15 @@
+{
+  "title": "se3-guidewire-mechanics: MATLAB code for guidewire-vessel mechanics on SE(3)",
+  "upload_type": "software",
+  "version": "1.2.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Stonko, David P.",
+      "affiliation": "Division of Vascular Surgery and Endovascular Therapy, Johns Hopkins University School of Medicine",
+      "orcid": "0000-0002-2804-2857"
+    }
+  ],
+  "description": "MATLAB code, saved solutions, figure scripts and a Lean 4 formalization for the paper \"Stiff Guidewire-Blood Vessel Mechanics on SE(3)\". All computations use synthetic geometries and no patient data.",
+  "keywords": ["elastic rods", "unilateral contact", "configurational forces", "special Euclidean group", "guidewire", "endovascular aneurysm repair"]
+}

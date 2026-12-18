@@ -3,7 +3,7 @@ All quantities are computed in MATLAB (postprocess.m). This script only draws th
 
 Usage: python fig_from_matlab.py [results_dir] [output_dir]
 Defaults: ../../matlab/results and ../ relative to this file."""
-import os, sys, numpy as np, scipy.io as sio, matplotlib
+import os, sys, json, numpy as np, scipy.io as sio, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 here = os.path.dirname(os.path.abspath(__file__))
 res = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, '..', '..', 'matlab', 'results')
@@ -41,7 +41,10 @@ a.set_title('A', loc='left', fontweight='bold')
 a = ax[1]; s = d['s_w']
 a.plot(s, d['cum_kkt'], color=C1, lw=1.4, label='KKT multipliers')
 a.plot(s, d['cum_line'], color=C2, lw=1.0, ls='--', label=r'$-B(\kappa^{\prime\prime}+\frac{1}{2}\kappa^3)$, $H=0$')
-a.axvline(float(d['S_il']), color=C3, lw=0.6, ls=':'); a.text(float(d['S_il']) + 3, 0.05 * d['cum_kkt'][-1], 'end of iliac', fontsize=7, color=C3)
+# The wire leaves the iliac segment where the State 1 label of its nearest point passes S_il.
+# That arc length along the wire is computed in MATLAB (report_v18.m).
+s_exit = json.load(open(os.path.join(res, 'report_v18.json')))['planar_wire_leaves_iliac_s_mm']
+a.axvline(s_exit, color=C3, lw=0.6, ls=':'); a.text(s_exit + 3, 0.05 * d['cum_kkt'][-1], 'wire leaves iliac', fontsize=7, color=C3)
 a.set_xlabel('arc length along the wire $s$ (mm)'); a.set_ylabel('cumulative wall reaction (N)')
 a.legend(fontsize=7, frameon=False, loc='upper left'); a.set_title('B', loc='left', fontweight='bold')
 a = ax[2]; h = float(d['h']); se = (np.arange(len(d['He'])) + 0.5) * h
@@ -51,7 +54,7 @@ a.plot(se[1:], d['He'][1:], color='k', lw=0.9, label='material force $H$ from mu
 a.axhline(0, color=C3, lw=0.5); a.set_xlabel('arc length along the wire $s$ (mm)'); a.set_ylabel('force (N)')
 a.legend(fontsize=7, frameon=False, loc='lower right', bbox_to_anchor=(1.03, 0.02)); a.set_title('C', loc='left', fontweight='bold')
 for a in ax[1:]: a.spines[['top', 'right']].set_visible(False)
-fig.tight_layout(); fig.savefig(out + 'fig_equilibrium.pdf'); fig.savefig(out + 'fig_equilibrium.png', dpi=200)
+fig.tight_layout(); fig.savefig(out + 'fig_equilibrium.pdf'); fig.savefig(out + 'fig_equilibrium.png', dpi=600)
 
 fig, a = plt.subplots(1, 1, figsize=(3.9, 2.7))
 runs = [('tip60', '60'), ('tip90', '90'), ('base', '120'), ('tip150', '150'), ('tip180', '180')]
@@ -62,5 +65,5 @@ a.axvline(float(d['S_il']), color=C3, lw=0.5, ls=':')
 a.set_xlabel(r'arc length along the vessel $\sigma$ (mm)'); a.set_ylabel('vessel displacement (mm)')
 a.legend(fontsize=6.5, frameon=False, title='tip in the aorta', title_fontsize=6.5)
 a.spines[['top', 'right']].set_visible(False)
-fig.tight_layout(); fig.savefig(out + 'fig_length.pdf'); fig.savefig(out + 'fig_length.png', dpi=200)
+fig.tight_layout(); fig.savefig(out + 'fig_length.pdf'); fig.savefig(out + 'fig_length.png', dpi=600)
 print('ok')

@@ -1,15 +1,15 @@
-%RUN_DEMOS  Computations reported in Section 7 of the paper.
+%RUN_DEMOS  Computations reported in Section 6 of the paper.
 %
 %   Planar test vessel (EVAR_GEOMETRY), node spacing about 1.6 mm, 0.035 inch
 %   Lunderquist Extra Stiff wire, B = 158.4 GPa * pi d^4/64 (Harrison et al.
 %   2011), vessel bending stiffness 200 N mm^2, foundation 0.0158 N/mm^2.
 %
-%   1. Base case: tip 120 mm into the aorta (Section 7.3 and Figure 5).
+%   1. Base case: tip 120 mm into the aorta (Section 6.3 and Figure 4).
 %      The same continuation gives the wire in a nearly rigid vessel. Both
 %      contact patterns are printed and the rigid one is saved to rigid.mat.
 %   2. Wire length: tip 90, 60, 30, 0 mm and 150, 180 mm into the aorta,
 %      each started from the previous equilibrium cut at the new length or
-%      continued straight beyond the old tip (Section 7.4 and Figure 6).
+%      continued straight beyond the old tip (Section 6.4 and figure S2).
 %
 %   Results are written to results/*.mat and results/summary.json, and the
 %   command window output to results/run_demos.log. KKT_DIAGNOSTICS checks the

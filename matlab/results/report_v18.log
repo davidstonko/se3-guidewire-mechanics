@@ -1,0 +1,21 @@
+planar_edge_state1_mm                1.59808
+planar_edge_min_mm                   0.939771
+planar_edge_max_mm                   2.17291
+planar_strain_min                    -0.411844
+planar_strain_max                    0.359964
+planar_edges_beyond_10pct            42
+planar_vessel_length_state1_mm       385.128
+planar_vessel_length_state2_mm       376.399
+planar_S_il_mm                       185.138
+planar_wire_leaves_iliac_s_mm        166.455
+planar_tip_label_mm                  323.347
+planar_tip_into_aorta_mm             138.209
+planar_tip_short_of_end_mm           61.7912
+nonplanar_S_il_mm                    196.803
+nonplanar_wire_leaves_iliac_s_mm     178.901
+nonplanar_tip_into_aorta_mm          137.263
+clock_shift_at_50_and_150_deg        2.80745     -6.85636
+clock_shift_max_deg                  4.98112
+clock_shift_max_at_sigma_mm          41.6003
+clock_shift_min_deg                  -7.64197
+clock_shift_min_at_sigma_mm          153.601

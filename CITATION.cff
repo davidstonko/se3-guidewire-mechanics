@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper and this software."
 title: "se3-guidewire-mechanics: MATLAB code for guidewire-vessel mechanics on SE(3)"
-version: 1.1.0
-date-released: 2026-11-10
+version: 1.2.0
+date-released: 2026-12-18
 license: MIT
 repository-code: "https://github.com/davidstonko/se3-guidewire-mechanics"
 authors:
   - family-names: Stonko
     given-names: David P.
+    orcid: "https://orcid.org/0000-0002-2804-2857"
     affiliation: "Division of Vascular Surgery and Endovascular Therapy, Johns Hopkins University School of Medicine"
 keywords:
   - elastic rods
@@ -17,9 +18,9 @@ keywords:
   - endovascular aneurysm repair
 preferred-citation:
   type: article
-  title: "Solving the Wire Stiffening Problem: Guidewire-vessel mechanics on SE(3)"
+  title: "Stiff Guidewire-Blood Vessel Mechanics on SE(3)"
   authors:
     - family-names: Stonko
       given-names: David P.
   year: 2026
-  notes: "Manuscript submitted to Proceedings of the Royal Society A."
+  notes: "Manuscript in preparation for Proceedings of the Royal Society A."
