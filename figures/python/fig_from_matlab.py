@@ -1,4 +1,4 @@
-"""Figures 5 and 6 of the paper, drawn from the MATLAB results (matlab/results/*.mat).
+"""Figure 4 and figure S2 of the paper, drawn from the MATLAB results (matlab/results/*.mat).
 All quantities are computed in MATLAB (postprocess.m). This script only draws them.
 
 Usage: python fig_from_matlab.py [results_dir] [output_dir]
@@ -63,7 +63,7 @@ for (f, lab), ls, c, lw in zip(runs, sty, cols, lws):
     dd = L(f); a.plot(dd['s_v'], dd['U'], ls=ls, color=c, lw=lw, label=lab + ' mm')
 a.axvline(float(d['S_il']), color=C3, lw=0.5, ls=':')
 a.set_xlabel(r'arc length along the vessel $\sigma$ (mm)'); a.set_ylabel('vessel displacement (mm)')
-a.legend(fontsize=6.5, frameon=False, title='tip in the aorta', title_fontsize=6.5)
+a.legend(fontsize=6.5, frameon=False, title='wire added', title_fontsize=6.5)
 a.spines[['top', 'right']].set_visible(False)
 fig.tight_layout(); fig.savefig(out + 'fig_length.pdf'); fig.savefig(out + 'fig_length.png', dpi=600)
 print('ok')

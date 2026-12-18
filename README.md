@@ -2,13 +2,13 @@
 
 MATLAB code for the computations in
 
-> Stonko DP. *Stiff Guidewire-Blood Vessel Mechanics on SE(3).* Manuscript in preparation for Proceedings of the Royal Society A, 2026.
+> Stonko DP. *Stiff Guidewire-Blood Vessel Mechanics on SE(3).* Submitted to Proceedings of the Royal Society A, 2026.
 
 A stiff guidewire is clamped at the sheath in the groin, its tip floats free in the descending thoracic aorta, and it must stay inside the lumen of an elastic vessel held by surrounding tissue. The code computes the equilibrium of wire and vessel on a synthetic planar test vessel and on a non-planar one, and checks it against the analytical results of the paper. It reproduces every computed number in Section 6 and the data in Figures 3 to 5 and figure S2. The planar code is in `matlab/`. The constant lumen radius and the mesh refinement of Section 6.3 use `matlab/run_checks_v17.m`. The non-planar vessel (Section 6.5) and the clock position of a wall target (Section 6.6) use the spatial code in `matlab/threed/`.
 
 `lean/` holds a Lean 4 formalization of the algebra and calculus behind Theorem 5.4, Corollary 5.5, Propositions 2.2 and 5.6 and the Bishop frame. See [`lean/README.md`](lean/README.md) for what it covers and what it does not.
 
-Sections, theorems, figures and tables are numbered as in draft v28 of the paper. "ESM" is its electronic supplementary material.
+Sections, theorems, figures and tables are numbered as in the version of the paper submitted to Proceedings of the Royal Society A. "ESM" is its electronic supplementary material.
 
 All computation is in MATLAB. Python is used only to draw figures from the saved MATLAB results.
 
@@ -27,8 +27,8 @@ run_demos
 This takes under a minute on an Apple M1 laptop. It
 
 1. checks every analytic derivative against central finite differences,
-2. solves the base case (tip 120 mm into the aorta) by continuation from a nearly rigid vessel,
-3. solves the same problem with the tip at 90, 60, 30, 0, 150 and 180 mm into the aorta,
+2. solves the base case (120 mm of wire added to the iliac arc length, Section 6.2) by continuation from a nearly rigid vessel,
+3. solves the same problem with 90, 60, 30, 0, 150 and 180 mm of wire added (Section 6.4). The run files call these `tip90`, `tip60` and so on, but the label is the wire added, not the position of the tip at equilibrium,
 4. writes `results/*.mat` and `results/summary.json`,
 5. runs `audit_solution` on every saved equilibrium.
 
@@ -62,7 +62,7 @@ Some of these values support the paper but are no longer printed in it.
 | Section 6.3: discrete thickness of the deformed vessel | min local radius 18.1 mm, min half-chord 14.6 mm, against delta at most 9.56 mm | `kkt_diagnostics`, log |
 | Section 6.3: conditions of Proposition 5.3 | contacts project inside the vessel, no contacts on opposite walls of one cross-section | `kkt_diagnostics`, log |
 | Section 6.4, figure S2: other wire lengths | E = 114.1455 (90, 150, 180 mm), 114.1432 and 0.20 N tip force (60 mm) | `length` entries |
-| Section 6.3: tip on the taper | not converged (exit flag 2) | `length` entries for 30 and 0 mm |
+| Section 6.4: 30 and 0 mm of wire added | not converged (exit flag 2) | `length` entries for 30 and 0 mm |
 
 ## Constant radius, mesh refinement, non-planar vessel, clock position
 
