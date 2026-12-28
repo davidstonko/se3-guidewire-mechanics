@@ -46,6 +46,7 @@ prob.h0   = prob.ell/(M - 1);               % wire edge length
 prob.rw   = 0.4445;                         % wire radius, 0.035 inch (mm)
 prob.B    = B;
 prob.Bv   = 200;                            % vessel bending stiffness (N mm^2)
+if isfield(G, 'Bv'), prob.Bv = G.Bv; end    % used by the parameter sweep of RUN_PLANAR_SWEEP
 prob.k    = k(:).*ones(N,1);                % foundation stiffness per node (N/mm)
 prob.rigid = rigid;
 prob.a    = P(1,:);                         % sheath position

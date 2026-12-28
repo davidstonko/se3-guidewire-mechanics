@@ -1,0 +1,278 @@
+28-Dec-2026 10:49:10   MATLAB 25.2.0.3150157 (R2025b) Update 4
+Planar geometry (A = 0), constant lumen radius 6 mm, linear vessel beam B_v = 200 N mm^2, k = 0.0158 N/mm^2
+
+Rigid vessel, 120 mm:
+  flag 1, first-order optimality 5.1e-10, h = 1.5981 mm, wire 305.23 mm
+  E = 142.472731 N mm (wire 142.4727, vessel bending 0.0000, foundation 0.0000)
+  wall reaction 10.4851 N from the multipliers, 10.4560 N from the line load with H = 0, tip force 0.0000 N
+    s =   44.7 to   44.7 mm (1 nodes), inner, 4.3393 N
+    s =  126.2 to  126.2 mm (1 nodes), inner, 4.1209 N
+    s =  195.0 to  242.9 mm (31 nodes), aorta, 2.0248 N
+  peak displacement 0.0000 mm at sigma = 0.0 mm (normal part at most 0.0000, tangential part at most 0.0000), first bend 0.0000, aorta 0.0000 mm
+  vessel edge strain 0.0000 to 0.0000, largest change between neighbouring edges 0.0000, net shortening 0.000 mm
+  |H| after the first edge at most 0.0689 N, first edge -0.0622 N, max B kappa^2/2 2.0312 N, at the sheath 0.1904 N
+  H on the last edge -9.844e-12 N, -mu({l}) t.n 5.782e-12 N
+  last contact s = 242.9 mm, straight continuation in the lumen to s = 375.3 mm, tip 130.2 mm into the aorta, wire leaves iliac at s = 175.0 mm
+
+Deformable vessel, 120 mm:
+  flag 1, first-order optimality 6.8e-09, h = 1.5981 mm, wire 305.23 mm
+  E = 118.895957 N mm (wire 105.4015, vessel bending 2.2997, foundation 11.1948)
+  wall reaction 6.4721 N from the multipliers, 6.4654 N from the line load with H = 0, tip force 0.0000 N
+    s =   40.0 to   47.9 mm (6 nodes), inner, 2.0739 N
+    s =  111.9 to  127.8 mm (11 nodes), inner, 3.1734 N
+    s =  190.2 to  242.9 mm (34 nodes), aorta, 1.2248 N
+  peak displacement 5.8708 mm at sigma = 135.8 mm (normal part at most 5.8706, tangential part at most 1.7927), first bend 4.1837, aorta 1.5183 mm
+  vessel edge strain -0.1187 to 0.0083, largest change between neighbouring edges 0.0139, net shortening 8.800 mm
+  |H| after the first edge at most 0.0127 N, first edge -0.4534 N, max B kappa^2/2 1.1449 N, at the sheath 0.9524 N
+  H on the last edge -3.064e-11 N, -mu({l}) t.n 6.716e-12 N
+  last contact s = 242.9 mm, straight continuation in the lumen to s = 371.1 mm, tip 139.5 mm into the aorta, wire leaves iliac at s = 165.1 mm
+    LICQ: 247 active rows, 1293 unknowns, smallest singular value 1.508e-02 (condition 9.4e+01)
+    Hessian of the Lagrangian by finite differences of the exact gradient: asymmetry 7.8e-10, difference from the analytic Hessian 1.2e-09
+    second order: min eigenvalue of the reduced Hessian 4.655e-04 N/mm (strongly active, dim 1050), 4.655e-04 N/mm (all active, dim 1046)
+    largest eigenvalue of the reduced Hessian 1.90e+04 N/mm
+    softest mode: 100% of its norm on the wire, largest wire amplitude at s = 305.2 mm (direction 0.00 along the wire), largest vessel amplitude at s_v = 246.1 mm
+    box bounds: smallest margin 6.44 mm
+    vessel polygon: min local radius 26.5 mm, min half-chord 8.7 mm, delta_max 5.56 mm
+    contacts project to sigma in [42.9, 255.0] of [0, 376.3] mm, opposite-wall pairs 0
+
+LENGTHS, each from scratch
+
+0 mm of wire added:
+  flag 1, first-order optimality 1.2e-08, h = 1.5981 mm, wire 185.38 mm
+  E = 113.963978 N mm (wire 97.1759, vessel bending 2.9933, foundation 13.7947)
+  wall reaction 7.1169 N from the multipliers, 5.5453 N from the line load with H = 0, tip force 1.7638 N
+    s =   40.0 to   46.3 mm (5 nodes), inner, 1.9122 N
+    s =  110.3 to  127.8 mm (12 nodes), inner, 3.4409 N
+    s =  185.4 to  185.4 mm (1 nodes), outer, 1.7638 N
+  peak displacement 6.2716 mm at sigma = 135.8 mm (normal part at most 6.2705, tangential part at most 1.8635), first bend 3.9063, aorta 3.7919 mm
+  vessel edge strain -0.1240 to 0.0185, largest change between neighbouring edges 0.0137, net shortening 8.522 mm
+  |H| after the first edge at most 0.3988 N, first edge -0.8059 N, max B kappa^2/2 1.1590 N, at the sheath 0.8666 N
+  H on the last edge -3.961e-01 N, -mu({l}) t.n -3.965e-01 N
+  last contact s = 185.4 mm, straight continuation in the lumen to s = NaN mm, tip 19.4 mm into the aorta, wire leaves iliac at s = 164.9 mm
+    LICQ: 137 active rows, 1068 unknowns, smallest singular value 1.942e-02 (condition 7.3e+01)
+    Hessian of the Lagrangian by finite differences of the exact gradient: asymmetry 7.4e-10, difference from the analytic Hessian 6.3e-10
+    second order: min eigenvalue of the reduced Hessian 5.621e-03 N/mm (strongly active, dim 932), 5.621e-03 N/mm (all active, dim 931)
+    largest eigenvalue of the reduced Hessian 1.90e+04 N/mm
+    softest mode: 91% of its norm on the wire, largest wire amplitude at s = 89.5 mm (direction 0.00 along the wire), largest vessel amplitude at s_v = 134.2 mm
+    box bounds: smallest margin 5.14 mm
+    vessel polygon: min local radius 27.2 mm, min half-chord 8.7 mm, delta_max 5.56 mm
+    contacts project to sigma in [42.7, 195.7] of [0, 376.6] mm, opposite-wall pairs 0
+  largest difference of the vessel displacement from the 120 mm case: 2.83e+00 mm
+
+30 mm of wire added:
+  flag 1, first-order optimality 2.8e-08, h = 1.5981 mm, wire 215.74 mm
+  E = 118.716255 N mm (wire 104.8402, vessel bending 2.3847, foundation 11.4913)
+  wall reaction 6.5355 N from the multipliers, 5.7957 N from the line load with H = 0, tip force 0.7500 N
+    s =   40.0 to   47.9 mm (6 nodes), inner, 2.0643 N
+    s =  111.9 to  127.8 mm (11 nodes), inner, 3.1955 N
+    s =  190.2 to  198.2 mm (6 nodes), outer, 0.5258 N
+    s =  215.7 to  215.7 mm (1 nodes), outer, 0.7500 N
+  peak displacement 5.8994 mm at sigma = 135.8 mm (normal part at most 5.8992, tangential part at most 1.8028), first bend 4.1667, aorta 1.9115 mm
+  vessel edge strain -0.1192 to 0.0082, largest change between neighbouring edges 0.0138, net shortening 8.771 mm
+  |H| after the first edge at most 0.0358 N, first edge -0.4836 N, max B kappa^2/2 1.1471 N, at the sheath 0.9454 N
+  H on the last edge -3.394e-02 N, -mu({l}) t.n -3.401e-02 N
+  last contact s = 215.7 mm, straight continuation in the lumen to s = NaN mm, tip 49.8 mm into the aorta, wire leaves iliac at s = 165.1 mm
+    LICQ: 164 active rows, 1125 unknowns, smallest singular value 1.838e-02 (condition 7.7e+01)
+    Hessian of the Lagrangian by finite differences of the exact gradient: asymmetry 9.0e-10, difference from the analytic Hessian 7.5e-10
+    second order: min eigenvalue of the reduced Hessian 4.551e-03 N/mm (strongly active, dim 964), 4.551e-03 N/mm (all active, dim 961)
+    largest eigenvalue of the reduced Hessian 1.90e+04 N/mm
+    softest mode: 94% of its norm on the wire, largest wire amplitude at s = 169.4 mm (direction 0.00 along the wire), largest vessel amplitude at s_v = 137.4 mm
+    box bounds: smallest margin 6.17 mm
+    vessel polygon: min local radius 26.7 mm, min half-chord 8.7 mm, delta_max 5.56 mm
+    contacts project to sigma in [42.9, 226.2] of [0, 376.4] mm, opposite-wall pairs 0
+  largest difference of the vessel displacement from the 120 mm case: 5.34e-01 mm
+
+60 mm of wire added:
+  flag 1, first-order optimality 1.4e-08, h = 1.5981 mm, wire 244.51 mm
+  E = 118.895957 N mm (wire 105.4015, vessel bending 2.2997, foundation 11.1948)
+  wall reaction 6.4721 N from the multipliers, 6.4654 N from the line load with H = 0, tip force 0.0000 N
+    s =   40.0 to   47.9 mm (6 nodes), inner, 2.0739 N
+    s =  111.9 to  127.8 mm (11 nodes), inner, 3.1734 N
+    s =  190.2 to  242.9 mm (34 nodes), aorta, 1.2248 N
+  peak displacement 5.8708 mm at sigma = 135.8 mm (normal part at most 5.8706, tangential part at most 1.7927), first bend 4.1837, aorta 1.5183 mm
+  vessel edge strain -0.1187 to 0.0083, largest change between neighbouring edges 0.0139, net shortening 8.800 mm
+  |H| after the first edge at most 0.0127 N, first edge -0.4534 N, max B kappa^2/2 1.1449 N, at the sheath 0.9524 N
+  H on the last edge 3.940e-10 N, -mu({l}) t.n 4.355e-10 N
+  last contact s = 242.9 mm, straight continuation in the lumen to s = 371.1 mm, tip 78.6 mm into the aorta, wire leaves iliac at s = 165.1 mm
+    LICQ: 209 active rows, 1179 unknowns, smallest singular value 1.741e-02 (condition 8.1e+01)
+    Hessian of the Lagrangian by finite differences of the exact gradient: asymmetry 8.7e-10, difference from the analytic Hessian 9.2e-10
+    second order: min eigenvalue of the reduced Hessian 3.489e-03 N/mm (strongly active, dim 974), 3.489e-03 N/mm (all active, dim 970)
+    largest eigenvalue of the reduced Hessian 1.90e+04 N/mm
+    softest mode: 97% of its norm on the wire, largest wire amplitude at s = 244.5 mm (direction 0.00 along the wire), largest vessel amplitude at s_v = 226.9 mm
+    box bounds: smallest margin 6.44 mm
+    vessel polygon: min local radius 26.5 mm, min half-chord 8.7 mm, delta_max 5.56 mm
+    contacts project to sigma in [42.9, 255.0] of [0, 376.3] mm, opposite-wall pairs 0
+  largest difference of the vessel displacement from the 120 mm case: 7.29e-07 mm
+
+90 mm of wire added:
+  flag 1, first-order optimality 5.5e-09, h = 1.5981 mm, wire 274.87 mm
+  E = 118.895957 N mm (wire 105.4015, vessel bending 2.2997, foundation 11.1948)
+  wall reaction 6.4721 N from the multipliers, 6.4654 N from the line load with H = 0, tip force 0.0000 N
+    s =   40.0 to   47.9 mm (6 nodes), inner, 2.0739 N
+    s =  111.9 to  127.8 mm (11 nodes), inner, 3.1734 N
+    s =  190.2 to  242.9 mm (34 nodes), aorta, 1.2248 N
+  peak displacement 5.8708 mm at sigma = 135.8 mm (normal part at most 5.8706, tangential part at most 1.7927), first bend 4.1837, aorta 1.5183 mm
+  vessel edge strain -0.1187 to 0.0083, largest change between neighbouring edges 0.0139, net shortening 8.800 mm
+  |H| after the first edge at most 0.0127 N, first edge -0.4534 N, max B kappa^2/2 1.1449 N, at the sheath 0.9524 N
+  H on the last edge -1.793e-11 N, -mu({l}) t.n 2.056e-11 N
+  last contact s = 242.9 mm, straight continuation in the lumen to s = 371.1 mm, tip 109.2 mm into the aorta, wire leaves iliac at s = 165.1 mm
+    LICQ: 228 active rows, 1236 unknowns, smallest singular value 1.630e-02 (condition 8.7e+01)
+    Hessian of the Lagrangian by finite differences of the exact gradient: asymmetry 8.3e-10, difference from the analytic Hessian 1.1e-09
+    second order: min eigenvalue of the reduced Hessian 1.323e-03 N/mm (strongly active, dim 1012), 1.323e-03 N/mm (all active, dim 1008)
+    largest eigenvalue of the reduced Hessian 1.90e+04 N/mm
+    softest mode: 99% of its norm on the wire, largest wire amplitude at s = 274.9 mm (direction 0.00 along the wire), largest vessel amplitude at s_v = 242.9 mm
+    box bounds: smallest margin 6.44 mm
+    vessel polygon: min local radius 26.5 mm, min half-chord 8.7 mm, delta_max 5.56 mm
+    contacts project to sigma in [42.9, 255.0] of [0, 376.3] mm, opposite-wall pairs 0
+  largest difference of the vessel displacement from the 120 mm case: 1.26e-07 mm
+
+120 mm of wire added:
+  flag 1, first-order optimality 6.8e-09, h = 1.5981 mm, wire 305.23 mm
+  E = 118.895957 N mm (wire 105.4015, vessel bending 2.2997, foundation 11.1948)
+  wall reaction 6.4721 N from the multipliers, 6.4654 N from the line load with H = 0, tip force 0.0000 N
+    s =   40.0 to   47.9 mm (6 nodes), inner, 2.0739 N
+    s =  111.9 to  127.8 mm (11 nodes), inner, 3.1734 N
+    s =  190.2 to  242.9 mm (34 nodes), aorta, 1.2248 N
+  peak displacement 5.8708 mm at sigma = 135.8 mm (normal part at most 5.8706, tangential part at most 1.7927), first bend 4.1837, aorta 1.5183 mm
+  vessel edge strain -0.1187 to 0.0083, largest change between neighbouring edges 0.0139, net shortening 8.800 mm
+  |H| after the first edge at most 0.0127 N, first edge -0.4534 N, max B kappa^2/2 1.1449 N, at the sheath 0.9524 N
+  H on the last edge -3.064e-11 N, -mu({l}) t.n 6.716e-12 N
+  last contact s = 242.9 mm, straight continuation in the lumen to s = 371.1 mm, tip 139.5 mm into the aorta, wire leaves iliac at s = 165.1 mm
+    LICQ: 247 active rows, 1293 unknowns, smallest singular value 1.508e-02 (condition 9.4e+01)
+    Hessian of the Lagrangian by finite differences of the exact gradient: asymmetry 7.8e-10, difference from the analytic Hessian 1.2e-09
+    second order: min eigenvalue of the reduced Hessian 4.655e-04 N/mm (strongly active, dim 1050), 4.655e-04 N/mm (all active, dim 1046)
+    largest eigenvalue of the reduced Hessian 1.90e+04 N/mm
+    softest mode: 100% of its norm on the wire, largest wire amplitude at s = 305.2 mm (direction 0.00 along the wire), largest vessel amplitude at s_v = 246.1 mm
+    box bounds: smallest margin 6.44 mm
+    vessel polygon: min local radius 26.5 mm, min half-chord 8.7 mm, delta_max 5.56 mm
+    contacts project to sigma in [42.9, 255.0] of [0, 376.3] mm, opposite-wall pairs 0
+  largest difference of the vessel displacement from the 120 mm case: 0.00e+00 mm
+
+150 mm of wire added:
+  flag 1, first-order optimality 7.5e-09, h = 1.5981 mm, wire 335.60 mm
+  E = 118.895957 N mm (wire 105.4015, vessel bending 2.2997, foundation 11.1948)
+  wall reaction 6.4721 N from the multipliers, 6.4654 N from the line load with H = 0, tip force 0.0000 N
+    s =   40.0 to   47.9 mm (6 nodes), inner, 2.0739 N
+    s =  111.9 to  127.8 mm (11 nodes), inner, 3.1734 N
+    s =  190.2 to  242.9 mm (34 nodes), aorta, 1.2248 N
+  peak displacement 5.8708 mm at sigma = 135.8 mm (normal part at most 5.8706, tangential part at most 1.7927), first bend 4.1837, aorta 1.5183 mm
+  vessel edge strain -0.1187 to 0.0083, largest change between neighbouring edges 0.0139, net shortening 8.800 mm
+  |H| after the first edge at most 0.0127 N, first edge -0.4534 N, max B kappa^2/2 1.1449 N, at the sheath 0.9524 N
+  H on the last edge -6.223e-12 N, -mu({l}) t.n 6.657e-13 N
+  last contact s = 242.9 mm, straight continuation in the lumen to s = 371.1 mm, tip 169.9 mm into the aorta, wire leaves iliac at s = 165.1 mm
+    LICQ: 266 active rows, 1350 unknowns, smallest singular value 1.382e-02 (condition 1.0e+02)
+    Hessian of the Lagrangian by finite differences of the exact gradient: asymmetry 7.5e-10, difference from the analytic Hessian 1.2e-09
+    second order: min eigenvalue of the reduced Hessian 1.945e-04 N/mm (strongly active, dim 1089), 1.945e-04 N/mm (all active, dim 1084)
+    largest eigenvalue of the reduced Hessian 1.90e+04 N/mm
+    softest mode: 100% of its norm on the wire, largest wire amplitude at s = 335.6 mm (direction 0.00 along the wire), largest vessel amplitude at s_v = 247.7 mm
+    box bounds: smallest margin 6.44 mm
+    vessel polygon: min local radius 26.5 mm, min half-chord 8.7 mm, delta_max 5.56 mm
+    contacts project to sigma in [42.9, 255.0] of [0, 376.3] mm, opposite-wall pairs 0
+  largest difference of the vessel displacement from the 120 mm case: 1.45e-07 mm
+
+180 mm of wire added:
+  flag 1, first-order optimality 7.0e-09, h = 1.5981 mm, wire 364.36 mm
+  E = 118.895957 N mm (wire 105.4015, vessel bending 2.2997, foundation 11.1948)
+  wall reaction 6.4721 N from the multipliers, 6.4654 N from the line load with H = 0, tip force 0.0000 N
+    s =   40.0 to   47.9 mm (6 nodes), inner, 2.0739 N
+    s =  111.9 to  127.8 mm (11 nodes), inner, 3.1734 N
+    s =  190.2 to  242.9 mm (34 nodes), aorta, 1.2248 N
+  peak displacement 5.8708 mm at sigma = 135.8 mm (normal part at most 5.8706, tangential part at most 1.7927), first bend 4.1837, aorta 1.5183 mm
+  vessel edge strain -0.1187 to 0.0083, largest change between neighbouring edges 0.0139, net shortening 8.800 mm
+  |H| after the first edge at most 0.0127 N, first edge -0.4534 N, max B kappa^2/2 1.1449 N, at the sheath 0.9524 N
+  H on the last edge -3.376e-11 N, -mu({l}) t.n 1.783e-12 N
+  last contact s = 242.9 mm, straight continuation in the lumen to s = 371.1 mm, tip 198.6 mm into the aorta, wire leaves iliac at s = 165.1 mm
+    LICQ: 284 active rows, 1404 unknowns, smallest singular value 1.267e-02 (condition 1.1e+02)
+    Hessian of the Lagrangian by finite differences of the exact gradient: asymmetry 7.2e-10, difference from the analytic Hessian 1.3e-09
+    second order: min eigenvalue of the reduced Hessian 9.717e-05 N/mm (strongly active, dim 1124), 9.717e-05 N/mm (all active, dim 1120)
+    largest eigenvalue of the reduced Hessian 1.90e+04 N/mm
+    softest mode: 100% of its norm on the wire, largest wire amplitude at s = 364.4 mm (direction 0.00 along the wire), largest vessel amplitude at s_v = 249.3 mm
+    box bounds: smallest margin 6.44 mm
+    vessel polygon: min local radius 26.5 mm, min half-chord 8.7 mm, delta_max 5.56 mm
+    contacts project to sigma in [42.9, 255.0] of [0, 376.3] mm, opposite-wall pairs 0
+  largest difference of the vessel displacement from the 120 mm case: 2.31e-08 mm
+
+OTHER STARTS, 120 mm, final parameters from the first solve
+  start  1: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.65e-06 mm
+  start  2: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.67e-06 mm
+  start  3: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.67e-06 mm
+  start  4: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.67e-06 mm
+  start  5: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.22e-06 mm
+  start  6: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.22e-06 mm
+  start  7: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.66e-06 mm
+  start  8: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.22e-06 mm
+  start  9: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.22e-06 mm
+  start 10: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.32e-06 mm
+  start 11: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.67e-06 mm
+  start 12: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.67e-06 mm
+  start 13: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.22e-06 mm
+  start 14: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.22e-06 mm
+  start 15: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.67e-06 mm
+  start 16: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.67e-06 mm
+  start 17: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.67e-06 mm
+  start 18: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.22e-06 mm
+  start 19: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.22e-06 mm
+  start 20: flag 1  E = 118.895957  wall reaction 6.4721 N  peak 5.8708 mm  largest wire distance from the base solution 1.67e-06 mm
+
+INSERTION by length, each step from the previous equilibrium
+  length   20.8 mm: flag 1  E = 0.000000  wall reaction 0.0000 N  tip force 0.0000 N  median H -0.0000 N
+  length   30.4 mm: flag 1  E = 0.000000  wall reaction 0.0000 N  tip force 0.0000 N  median H 0.0000 N
+  length   40.0 mm: flag 1  E = 0.000354  wall reaction 0.0114 N  tip force 0.0114 N  median H -0.0050 N
+  length   49.5 mm: flag 1  E = 2.177145  wall reaction 0.7963 N  tip force 0.7963 N  median H -0.4851 N
+  length   60.7 mm: flag 1  E = 12.003034  wall reaction 1.7097 N  tip force 1.7097 N  median H -1.2066 N
+  length   70.3 mm: flag 1  E = 26.331901  wall reaction 2.2595 N  tip force 2.2595 N  median H -1.5815 N
+  length   79.9 mm: flag 1  E = 41.163190  wall reaction 2.9201 N  tip force 2.3738 N  median H -1.3186 N
+  length   89.5 mm: flag 1  E = 52.182919  wall reaction 3.0270 N  tip force 2.1942 N  median H -0.9441 N
+  length  100.7 mm: flag 1  E = 59.089558  wall reaction 2.7713 N  tip force 1.7607 N  median H -0.3555 N
+  length  110.3 mm: flag 1  E = 60.832709  wall reaction 2.4971 N  tip force 1.3544 N  median H -0.0329 N
+  length  119.9 mm: flag 1  E = 60.867397  wall reaction 2.4969 N  tip force 0.0000 N  median H 0.0002 N
+  length  129.4 mm: flag 1  E = 60.867397  wall reaction 2.4969 N  tip force 0.0000 N  median H 0.0002 N
+  length  140.6 mm: flag 1  E = 60.867411  wall reaction 2.5010 N  tip force 0.0024 N  median H -0.0018 N
+  length  150.2 mm: flag 1  E = 67.987334  wall reaction 5.2166 N  tip force 1.8295 N  median H -1.5555 N
+  length  159.8 mm: flag 1  E = 85.947248  wall reaction 6.8717 N  tip force 2.7333 N  median H -1.9923 N
+  length  169.4 mm: flag 1  E = 101.532106  wall reaction 7.2848 N  tip force 2.3438 N  median H -1.1537 N
+  length  180.6 mm: flag 1  E = 111.509020  wall reaction 7.1844 N  tip force 1.9423 N  median H -0.6063 N
+  length  190.2 mm: flag 1  E = 115.708363  wall reaction 6.9604 N  tip force 1.6424 N  median H -0.3048 N
+  length  199.8 mm: flag 1  E = 117.665427  wall reaction 6.6663 N  tip force 1.4089 N  median H -0.1462 N
+  length  209.3 mm: flag 1  E = 118.463808  wall reaction 6.5833 N  tip force 0.9717 N  median H -0.0651 N
+  length  220.5 mm: flag 1  E = 118.814080  wall reaction 6.5094 N  tip force 0.5956 N  median H -0.0186 N
+  length  230.1 mm: flag 1  E = 118.886814  wall reaction 6.4803 N  tip force 0.3273 N  median H -0.0037 N
+  length  239.7 mm: flag 1  E = 118.895940  wall reaction 6.4722 N  tip force 0.1034 N  median H -0.0001 N
+  length  249.3 mm: flag 1  E = 118.895957  wall reaction 6.4721 N  tip force 0.0000 N  median H 0.0000 N
+  length  260.5 mm: flag 1  E = 118.895957  wall reaction 6.4721 N  tip force 0.0000 N  median H 0.0000 N
+  length  270.1 mm: flag 1  E = 118.895957  wall reaction 6.4721 N  tip force 0.0000 N  median H 0.0000 N
+  length  279.7 mm: flag 1  E = 118.895957  wall reaction 6.4721 N  tip force 0.0000 N  median H -0.0000 N
+  length  289.3 mm: flag 1  E = 118.895957  wall reaction 6.4721 N  tip force 0.0000 N  median H -0.0000 N
+  length  300.4 mm: flag 1  E = 118.895957  wall reaction 6.4721 N  tip force 0.0000 N  median H -0.0000 N
+  length  305.2 mm: flag 1  E = 118.895957  wall reaction 6.4721 N  tip force 0.0000 N  median H -0.0000 N
+  end of the insertion against the base solution: E 118.895957 and 118.895957, largest wire distance 6.90e-06 mm
+
+REFINEMENT, 120 mm
+
+node spacing 0.8007 mm, 118 s:
+  flag 1, first-order optimality 6.1e-08, h = 0.8007 mm, wire 305.07 mm
+  E = 118.575600 N mm (wire 104.8568, vessel bending 2.3441, foundation 11.3747)
+  wall reaction 6.5261 N from the multipliers, 6.5222 N from the line load with H = 0, tip force 0.0000 N
+    s =   39.2 to   47.2 mm (11 nodes), inner, 2.1270 N
+    s =  111.3 to  127.3 mm (21 nodes), inner, 3.1761 N
+    s =  189.0 to  242.6 mm (68 nodes), aorta, 1.2230 N
+  peak displacement 5.8782 mm at sigma = 136.1 mm (normal part at most 5.8782, tangential part at most 1.7960), first bend 4.2738, aorta 1.5174 mm
+  vessel edge strain -0.1190 to 0.0083, largest change between neighbouring edges 0.0070, net shortening 8.892 mm
+  |H| after the first edge at most 0.0126 N, first edge -0.4372 N, max B kappa^2/2 1.1339 N, at the sheath 0.9101 N
+  H on the last edge -1.254e-10 N, -mu({l}) t.n 2.696e-11 N
+  last contact s = 242.6 mm, straight continuation in the lumen to s = 371.0 mm, tip 139.5 mm into the aorta, wire leaves iliac at s = 165.0 mm
+
+node spacing 0.3999 mm, 1620 s:
+  flag 1, first-order optimality 1.9e-08, h = 0.3999 mm, wire 305.15 mm
+  E = 118.407604 N mm (wire 104.6072, vessel bending 2.3556, foundation 11.4448)
+  wall reaction 6.5492 N from the multipliers, 6.5482 N from the line load with H = 0, tip force 0.0000 N
+    s =   38.8 to   47.6 mm (23 nodes), inner, 2.1491 N
+    s =  111.2 to  127.6 mm (42 nodes), inner, 3.1768 N
+    s =  189.2 to  242.8 mm (135 nodes), aorta, 1.2232 N
+  peak displacement 5.8779 mm at sigma = 136.0 mm (normal part at most 5.8779, tangential part at most 1.7995), first bend 4.3119, aorta 1.5177 mm
+  vessel edge strain -0.1191 to 0.0083, largest change between neighbouring edges 0.0035, net shortening 8.928 mm
+  |H| after the first edge at most 0.0034 N, first edge -0.4378 N, max B kappa^2/2 1.1292 N, at the sheath 0.8877 N
+  H on the last edge -3.679e-11 N, -mu({l}) t.n 6.716e-12 N
+  last contact s = 242.8 mm, straight continuation in the lumen to s = 371.0 mm, tip 139.6 mm into the aorta, wire leaves iliac at s = 165.0 mm
+
+done

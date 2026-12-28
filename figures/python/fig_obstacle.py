@@ -1,5 +1,6 @@
 """Figure: the equilibrium as an obstacle problem with a deformable obstacle.
-Panel A is a schematic of the classical problem. Panel B draws the MATLAB equilibrium (matlab/results/base.mat);
+Panel A is a schematic of the classical problem. Panel B draws the MATLAB equilibrium of the 120 mm case
+(matlab/threed/results/planar_beam.mat, written by run_planar_beam.m);
 contact nodes and forces are read from that file, not recomputed.
 
 Usage: python fig_obstacle.py [output_dir] [results_dir]"""
@@ -9,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch
 here = os.path.dirname(os.path.abspath(__file__))
 out = os.path.join(sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, '..'), '')
-res = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, '..', '..', 'matlab', 'results')
+res = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, '..', '..', 'matlab', 'threed', 'results')
 plt.rcParams.update({'pdf.fonttype': 42, 'ps.fonttype': 42, 'font.family': 'serif',
                      'font.serif': ['Liberation Serif', 'Times New Roman', 'DejaVu Serif'],
                      'mathtext.fontset': 'stix', 'font.size': 8})
@@ -46,9 +47,9 @@ for k, (h, lab) in enumerate([(0.08, 'barely touching'), (0.35, 'pushed higher')
 fig.text(0.005, 0.95, 'A', fontweight='bold', fontsize=10)
 
 # ---------- B: the stiff wire in an elastic lumen (computed) ----------
-d = sio.loadmat(res + '/base.mat', squeeze_me=True, variable_names=['P', 'Pv', 'Pw', 'R', 'fn', 'S_il', 'contact_nodes'])
-P, Pv, Pw, R, fn = d['P'], d['Pv'], d['Pw'], d['R'], d['fn']
-hv = np.linalg.norm(P[1] - P[0]); S = float(d['S_il'])
+d = sio.loadmat(res + '/planar_beam.mat', squeeze_me=True, struct_as_record=False)['D'].base
+P, Pv, Pw, R, fn = d.P[:, :2], d.Pv[:, :2], d.Pw[:, :2], d.R, d.fn
+hv = np.linalg.norm(P[1] - P[0]); S = float(d.S_il)
 
 
 def walls(Q, Rn):
@@ -63,7 +64,7 @@ for Q, col, ls, lw in [(P, CG, (0, (3, 2)), 0.7), (Pv, C1, '-', 1.0)]:
     bx.plot(*w1.T, color=col, ls=ls, lw=lw); bx.plot(*w2.T, color=col, ls=ls, lw=lw)
 mw = np.nonzero(Pw[:, 0] <= P[nv - 1, 0])[0]
 bx.plot(*Pw[mw].T, color='k', lw=1.4)
-act = np.atleast_1d(d['contact_nodes']).astype(int)
+act = np.atleast_1d(d.contact_nodes).astype(int)
 act = act[Pw[act, 0] <= P[nv - 1, 0]]
 # contact arcs, highlighted on the wire
 groups = np.split(act, np.nonzero(np.diff(act) > 1)[0] + 1)

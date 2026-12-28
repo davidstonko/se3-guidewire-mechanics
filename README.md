@@ -4,11 +4,13 @@ MATLAB code for the computations in
 
 > Stonko DP. *Stiff Guidewire-Blood Vessel Mechanics on SE(3).* Manuscript in preparation for Proceedings of the Royal Society A, 2026.
 
-A stiff guidewire is clamped at the sheath in the groin, its tip floats free in the descending thoracic aorta, and it must stay inside the lumen of an elastic vessel held by surrounding tissue. The code computes the equilibrium of wire and vessel on a synthetic planar test vessel and on a non-planar one, and checks it against the analytical results of the paper. It reproduces every computed number in Section 6 and the data in Figures 3 to 5 and figure S2. The planar code is in `matlab/`. The constant lumen radius and the mesh refinement of Section 6.3 use `matlab/run_checks_v17.m`. The non-planar vessel (Section 6.5) and the clock position of a wall target (Section 6.6) use the spatial code in `matlab/threed/`.
+A stiff guidewire is clamped at the sheath in the groin, its tip floats free in the descending thoracic aorta, and it must stay inside the lumen of an elastic vessel held by surrounding tissue. The code computes the equilibrium of wire and vessel on a synthetic planar test vessel and on a non-planar one, and checks it against the analytical results of the paper. It reproduces every computed number in Section 6 and the data in Figures 3 to 5 and figure S2. All of these come from the spatial code in `matlab/threed/`, with a geometrically linear vessel beam and a constant lumen radius of 6 mm. The planar code in `matlab/`, with a turning-angle vessel energy, was used for drafts up to v30 and is kept as a second code.
+
+Up to draft v30 the planar example used that older code and a lumen that widens from 6 to 10 mm. Its vessel energy does not resist changes of length, and neighbouring edges of the vessel polygon strained by between -41% and +36%. That problem also did not converge at half the node spacing. The planar example was therefore recomputed for v31.
 
 `lean/` holds a Lean 4 formalization of the algebra and calculus behind Theorem 5.4, Corollary 5.5, Propositions 2.2 and 5.6 and the Bishop frame. See [`lean/README.md`](lean/README.md) for what it covers and what it does not.
 
-Sections, theorems, figures and tables are numbered as in draft v30 of the paper. "ESM" is its electronic supplementary material.
+Sections, theorems, figures and tables are numbered as in draft v31 of the paper. "ESM" is its electronic supplementary material.
 
 All computation is in MATLAB. Python is used only to draw figures from the saved MATLAB results.
 
@@ -20,92 +22,68 @@ All computation is in MATLAB. Python is used only to draw figures from the saved
 ## Reproduce the paper
 
 ```matlab
-cd matlab
-run_demos
+cd matlab/threed
+run_planar_beam('lsi')     % planar example: lengths, random starts, insertion (Sections 6.2 to 6.4, Figures 3, 4 and S2)
+run_planar_beam('r')       % its mesh refinement. About 30 minutes, use matlab -batch
+run_planar_sweep()         % other vessel parameters (Section 6.3)
+run_demos_3d(30, 6)        % non-planar vessel and clock position (Sections 6.5 and 6.6, Figure 5, table S3)
+soft_mode3d(30, 6)         % the softest admissible mode of the non-planar equilibrium
 ```
 
-This takes under a minute on an Apple M1 laptop. It
-
-1. checks every analytic derivative against central finite differences,
-2. solves the base case (120 mm of wire added to the iliac arc length, Section 6.2) by continuation from a nearly rigid vessel,
-3. solves the same problem with 90, 60, 30, 0, 150 and 180 mm of wire added (Section 6.4). The run files call these `tip90`, `tip60` and so on, but the label is the wire added, not the position of the tip at equilibrium,
-4. writes `results/*.mat` and `results/summary.json`,
-5. runs `audit_solution` on every saved equilibrium.
+`run_planar_beam` overwrites its output files. The saved files are from a single call with all four parts, `run_planar_beam('lsir')`. Calls that take longer than about a minute should be run with `matlab -batch`.
 
 Then, for the figures:
 
 ```bash
-cd figures/python
-python fig_obstacle.py      # Figure 3 (panel B from results/base.mat)
-python fig_from_matlab.py   # Figure 4 and figure S2
+python3 figures/python/fig_obstacle.py OUT      # Figure 3 (panel B from planar_beam.mat)
+python3 figures/python/fig_from_matlab.py OUT   # Figure 4 and figure S2
+cd matlab/threed && python3 fig_3d_paper.py     # Figure 5, from results/run3d_R6.mat
 ```
-
-The output of the run used for the paper is in [`matlab/results/run_demos.log`](matlab/results/run_demos.log).
 
 ## Where each number comes from
 
-Some of these values support the paper but are no longer printed in it.
+Files are in `matlab/threed/results/`.
 
 | Paper | Value | Source |
 |---|---|---|
-| ESM section S3: derivative check | relative error below 1e-8 | `check_derivatives`, first lines of the log |
-| Section 6.3: energy of the base case | 114.1455 N mm | `summary.json`, `base.E` |
-| Section 6.3: peak and RMS displacement | 5.73 mm, 1.86 mm | `base.peak`, `base.rms` |
-| Section 6.3: contact arcs and their forces | 2.01, 3.08, 1.12 N | `base.arcs` |
-| Section 6.3: wall reaction, multipliers against line load with H = 0 | 6.21 N against 6.22 N | `base.F_kkt`, `base.F_line` |
-| Section 6.3: material force after the clamped edge | below 0.02 N | `base.H_absmax_after_first_edge` |
-| Section 6.3: compression at the sheath exit | 0.94 N | `base.halfBk2_exit` |
-| Section 6.3: rigid vessel, total wall reaction | 11.3 N | `rigid.F_kkt`, `results/rigid.mat` |
-| Section 6.3: rigid vessel, contacts | 4.32 and 4.57 N at the inner walls, 2.13 and 0.25 N in the aorta | `rigid.arcs`, rigid-vessel lines of the log |
-| Section 6.3: constraint qualification (LICQ) at each converged solution | smallest singular value of the row-scaled active Jacobian 0.012 to 0.017 | `kkt_diagnostics`, log |
-| Section 6.3: second-order sufficient condition | reduced Hessian positive definite, smallest eigenvalue 3.8e-3 N/mm (base case), 3.8e-4 to 5.0e-2 N/mm (all cases) | `kkt_diagnostics`, log |
-| Section 6.3: discrete thickness of the deformed vessel | min local radius 18.1 mm, min half-chord 14.6 mm, against delta at most 9.56 mm | `kkt_diagnostics`, log |
-| Section 6.3: conditions of Proposition 5.3 | contacts project inside the vessel, no contacts on opposite walls of one cross-section | `kkt_diagnostics`, log |
-| Section 6.4, figure S2: other wire lengths | E = 114.1455 (90, 150, 180 mm), 114.1432 and 0.20 N tip force (60 mm) | `length` entries |
-| Section 6.4: 30 and 0 mm of wire added | not converged (exit flag 2) | `length` entries for 30 and 0 mm |
+| Section 6.3: wall reaction, multipliers against line load with H = 0 | 6.4721 against 6.4654 N | `planar_beam.log`, 120 mm |
+| Section 6.3: contact arcs | 2.0739, 3.1734 and 1.2248 N | same |
+| Section 6.3: peak displacement | 5.8708 mm | same |
+| Section 6.3: rigid vessel | 10.485 N | same |
+| Section 6.3: material force after the first edge, against B kappa^2/2 | at most 0.0127 N against 1.1449 N | same |
+| ESM section S3: material force on the first edge | -0.4534 N | same |
+| Section 7.1: edge strain and shortening of the vessel | -11.9% to +0.8%, 8.80 mm | same |
+| Section 6.3: node spacing 0.8 and 0.4 mm | 6.5261 and 6.5492 N, 5.8782 and 5.8779 mm, material force at most 0.0126 and 0.0034 N | same, REFINEMENT |
+| Section 6.3: twenty random starts, insertion in 10 mm steps | wire within 1.7e-6 and 6.9e-6 mm of the base solution | same |
+| Section 6.3: other vessel parameters | 4.45 to 9.61 N, 1.17 to 11.10 mm | `planar_sweep.log` |
+| Section 6.4: 60, 90, 120, 150 and 180 mm | E = 118.895957 N mm, displacements within 7.3e-7 mm | `planar_beam.log` |
+| Section 6.4: 30 and 0 mm | E = 118.716255 and 113.963978 N mm, tip force 0.7500 and 1.7638 N | same |
+| Section 6.4: H at the tip, last edge against the formula of Theorem 5.4 | -0.0339 against -0.0340 N, -0.3961 against -0.3965 N | same |
+| Section 6.1: unique multipliers and second-order condition | smallest singular value 1.5e-2, reduced Hessian positive definite at every length | same, KKT diagnostics |
+| Section 6.5: non-planar vessel | wall reaction 5.879 N (rigid 8.283 N), peak 4.901 mm | `run3d_R6.log`, part 4 |
+| Section 6.5: material force | below 0.0155 N, against 0.967 N for B kappa^2/2 | same |
+| Section 6.5: line load, vector form, against multipliers | 5.8765 against 5.8792 N | same |
+| Section 6.6, table S3: clock shift | +2.81, -0.48, -6.86, -1.91, -0.24, -0.89 degrees | `run3d_R6.log`, part 5 |
+| ESM section S5: second code, constant radius | 6.49 N, 5.87 mm | `matlab/results/checks_nested_R6.log` |
 
-## Constant radius, mesh refinement, non-planar vessel, clock position
+## The older planar code
 
 ```matlab
 cd matlab
-run_checks_v17('kkt')              % strict complementarity, nearest segment, second order in H^1
-run_checks_v17('const')            % the planar problem with a constant lumen radius of 6 mm
-run_checks_v17('nested', [], 6)    % constant radius at h = 1.6, 0.8 and 0.4 mm (Section 6.3), about 4 minutes
-report_v18()                       % vessel edge stretch, where the wire leaves the iliac segment, tip position, clock-shift extremes (no solve)
-cd threed
-run_demos_3d(30, 6)                % non-planar vessel, constant radius (Sections 6.5 and 6.6, table S3)
-run_demos_3d()                     % the same with the widening lumen
-soft_mode3d(30, 6)                 % the softest admissible mode of the non-planar equilibrium
+run_demos                          % widening lumen, every length, derivative checks, about a minute
+run_checks_v17('const')            % constant lumen radius of 6 mm
+run_checks_v17('nested', [], 6)    % constant radius at h = 1.6, 0.8 and 0.4 mm, about 4 minutes
 ```
 
-Then `python3 fig_3d_paper.py` in `matlab/threed/` draws Figure 5 from `results/run3d_R6.mat`.
-
-| Paper | Value | Source |
-|---|---|---|
-| Section 6.3: wall reaction at h = 1.6, 0.8, 0.4 mm | 6.486, 6.538, 6.562 N | `results/checks_nested_R6.log` |
-| Section 6.3: line load with H = 0 | 6.478, 6.535, 6.562 N | same |
-| Section 6.3: largest material force after the first edge | 0.0191, 0.0066, 0.0019 N | same |
-| Section 6.3: smallest H^1 eigenvalue of the reduced Hessian | 1.07e-3, 1.22e-3, 4.98e-4 N/mm | same |
-| Section 6.3: widening lumen at h = 0.8 mm | no first-order certificate | `results/checks_nested.log`, `results/batch_2026-11-10_console.txt` |
-| Section 6.5: spatial code on the planar geometry | wall reaction 6.472 N, peak 5.871 mm, rigid 10.485 N | `threed/results/run3d_R6.log`, part 3 |
-| Section 6.5: non-planar vessel | wall reaction 5.879 N (rigid 8.283 N), peak 4.901 mm | same, part 4 |
-| Section 6.5: material force | below 0.0155 N, against 0.967 N for B kappa^2/2 | same |
-| Section 6.5: line load, vector form, against multipliers | 5.8765 against 5.8792 N | same |
-| Section 6.5: softest mode | 4.65e-4 N/mm, 99.7% in the aorta, 88% around the lumen axis | `threed/results/soft_mode3d_A30_R6.log` |
-| Section 6.6, table S3: clock shift | +2.81, -0.48, -6.86, -1.91, -0.24, -0.89 degrees | `threed/results/run3d_R6.log`, part 5 |
-
-Notes on these runs (10 November 2026):
-
-- The planar code uses a geometrically exact vessel (turning-angle energy). The spatial code uses the geometrically linear beam, `B_v/2 sum |u_{i+1} - 2u_i + u_{i-1}|^2/h^3`, and the curvature-binormal wire energy of Bergou et al. The comparison on the planar geometry therefore compares two vessel models as well as two codes.
-- `run_checks_v17('nested')` starts each finer mesh from the interpolated solution of the coarser one and accepts only solves that end with the first-order certificate (exit flag 1). With a constant radius this works at 0.8 and 0.4 mm. With the widening lumen the solve at 0.8 mm stops on the step tolerance, by continuation (`continuation_solve_strict`, `mesh_strict`) and from the coarser solution, and that problem is reported at 1.6 mm only.
-- Calls that take longer than about a minute should be run with `matlab -batch`.
+This code uses a geometrically exact vessel energy (turning angles). The spatial code uses the geometrically linear beam, `B_v/2 sum |u_{i+1} - 2u_i + u_{i-1}|^2/h^3`, and the curvature-binormal wire energy of Bergou et al. A comparison on the planar geometry therefore compares two vessel models as well as two codes. With the widening lumen the solve at 0.8 mm stops on the step tolerance and gives no first-order certificate.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `matlab/run_demos.m` | Every planar computation of Section 6 |
-| `matlab/kkt_diagnostics.m` | LICQ, second-order check, discrete thickness and the conditions of Proposition 5.3 at a solution |
+| `matlab/threed/run_planar_beam.m`, `run_planar_sweep.m` | Every planar computation of Section 6 |
+| `matlab/run_demos.m` | The older planar code: every length with the widening lumen |
+| `matlab/kkt_diagnostics.m` | LICQ, second-order check, discrete thickness and the conditions of Proposition 5.3(ii) at a solution |
 | `matlab/evar_geometry.m` | State 1 test vessel: sine iliac segment and straight aorta, lumen radius 6 to 10 mm |
 | `matlab/build_problem.m` | Problem data, unknowns, and the column of every node coordinate |
 | `matlab/pack_nodes.m`, `unpack_nodes.m` | Node positions to and from the vector of unknowns |
@@ -131,7 +109,9 @@ Notes on these runs (10 November 2026):
 | `figures/python/` | Drawing scripts for Figures 3 and 4 and figure S2 |
 | `figures/*.pdf` | The figures of the paper. `fig_anatomy`, `fig_lift` and `fig_contact` (Figures 1 and 2 and figure S1) are schematics. |
 
-## The discrete problem
+## The discrete problem of the older planar code
+
+The problem solved by the spatial code is in ESM section S3.
 
     minimize   B/2 sum phi_j^2/l_j  +  B_v/2 sum (phi_i - phi_i^ref)^2/l_i  +  1/2 sum k_i |x_i - P_i|^2
     subject to dist(y_j, vessel polygon)^2 - delta_j^2 <= 0      (wire inside the lumen)
@@ -157,4 +137,4 @@ MIT. See [LICENSE](LICENSE).
 
 See [CITATION.cff](CITATION.cff). Please cite the paper once it is published.
 
-The LICQ values of the mesh refinement in §6.3 (smallest singular values 0.015, 0.0075 and 0.0038) are in `results/checks_nested_R6.json` (`licq_smin`) and printed in `results/batch_nested_console.txt`.
+The LICQ values of the mesh refinement with the older planar code (smallest singular values 0.015, 0.0075 and 0.0038) are in `matlab/results/checks_nested_R6.json` (`licq_smin`).
