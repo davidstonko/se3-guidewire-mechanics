@@ -2,13 +2,13 @@
 
 MATLAB code for the computations in
 
-> Stonko DP. *Stiff Guidewire-Blood Vessel Mechanics on SE(3).* Submitted to Proceedings of the Royal Society A, 2026.
+> Stonko DP. *Stiff Guidewire-Blood Vessel Mechanics on SE(3).* Manuscript in preparation for Proceedings of the Royal Society A, 2026.
 
 A stiff guidewire is clamped at the sheath in the groin, its tip floats free in the descending thoracic aorta, and it must stay inside the lumen of an elastic vessel held by surrounding tissue. The code computes the equilibrium of wire and vessel on a synthetic planar test vessel and on a non-planar one, and checks it against the analytical results of the paper. It reproduces every computed number in Section 6 and the data in Figures 3 to 5 and figure S2. The planar code is in `matlab/`. The constant lumen radius and the mesh refinement of Section 6.3 use `matlab/run_checks_v17.m`. The non-planar vessel (Section 6.5) and the clock position of a wall target (Section 6.6) use the spatial code in `matlab/threed/`.
 
 `lean/` holds a Lean 4 formalization of the algebra and calculus behind Theorem 5.4, Corollary 5.5, Propositions 2.2 and 5.6 and the Bishop frame. See [`lean/README.md`](lean/README.md) for what it covers and what it does not.
 
-Sections, theorems, figures and tables are numbered as in the version of the paper submitted to Proceedings of the Royal Society A. "ESM" is its electronic supplementary material.
+Sections, theorems, figures and tables are numbered as in draft v30 of the paper. "ESM" is its electronic supplementary material.
 
 All computation is in MATLAB. Python is used only to draw figures from the saved MATLAB results.
 
